@@ -153,19 +153,18 @@ class Server
 
 int main()
 {
-    tbaricault::http::init();
-
-    Server server(tbaricault::sockets::AddressFamily::IPv4);
-
-    if (!server.bind({"127.0.0.1", 7373}))
+    TBARICAULT_HTTP_INIT
     {
-        std::cout << "Failed to bind" << std::endl;
-        return (0);
+        Server server(tbaricault::sockets::AddressFamily::IPv4);
+
+        if (!server.bind({"127.0.0.1", 7373}))
+        {
+            std::cout << "Failed to bind" << std::endl;
+            return (0);
+        }
+
+        while (server.run());
     }
-
-    while (server.run());
-
-    tbaricault::http::cleanup();
 
     return (0);
 }
@@ -257,25 +256,24 @@ class Server
 
 int main()
 {
-    tbaricault::http::init();
-
-    Server server(tbaricault::sockets::AddressFamily::IPv4);
-
-    if (!server.setup("server.crt", "server.key"))
+    TBARICAULT_HTTP_INIT
     {
-        std::cout << "Failed to setup TLS" << std::endl;
-        return (0);
+        Server server(tbaricault::sockets::AddressFamily::IPv4);
+
+        if (!server.setup("server.crt", "server.key"))
+        {
+            std::cout << "Failed to setup TLS" << std::endl;
+            return (0);
+        }
+
+        if (!server.bind({"127.0.0.1", 7373}))
+        {
+            std::cout << "Failed to bind" << std::endl;
+            return (0);
+        }
+
+        while (server.run());
     }
-
-    if (!server.bind({"127.0.0.1", 7373}))
-    {
-        std::cout << "Failed to bind" << std::endl;
-        return (0);
-    }
-
-    while (server.run());
-
-    tbaricault::http::cleanup();
 
     return (0);
 }

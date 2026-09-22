@@ -13,8 +13,7 @@ TARGETS		=	tbaricault::packages	\
 
 SRC			=	Interface	\
 				Request		\
-				Response	\
-				utils
+				Response
 
 
 all: build
