@@ -11,4 +11,9 @@
 #include <tbaricault/sockets.hpp>
 
 
-#define TBARICAULT_HTTP_INIT TBARICAULT_SOCKETS_INIT
+namespace tbaricault::http
+{
+
+    using Runtime = tbaricault::sockets::Runtime;
+
+}

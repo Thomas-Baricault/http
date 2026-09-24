@@ -256,7 +256,7 @@ class Server
 
 int main()
 {
-    TBARICAULT_HTTP_INIT
+    if (tbaricault::http::Runtime _{})
     {
         Server server(tbaricault::sockets::AddressFamily::IPv4);
 
