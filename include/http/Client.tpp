@@ -22,7 +22,7 @@ namespace tbaricault::http
     template<typename T>
     bool Client<T>::hasRequest() const noexcept
     {
-        return (this->_step == ParseStep::End);
+        return this->_step == ParseStep::End;
     }
 
     template<typename T>
@@ -30,7 +30,7 @@ namespace tbaricault::http
     {
         Request request = std::move(this->_request);
         this->clear();
-        return (request);
+        return request;
     }
 
     template<typename T>
@@ -49,7 +49,7 @@ namespace tbaricault::http
                 if (args.size() != 3)
                 {
                     this->clear();
-                    return (Response::StatusCode::BadRequest);
+                    return Response::StatusCode::BadRequest;
                 }
                 try
                 {
@@ -58,13 +58,13 @@ namespace tbaricault::http
                 catch (const std::invalid_argument&)
                 {
                     this->clear();
-                    return (Response::StatusCode::BadRequest);
+                    return Response::StatusCode::BadRequest;
                 }
                 this->_request.setURI(args.at(1));
                 if (args.at(2) != "HTTP/1.1")
                 {
                     this->clear();
-                    return (Response::StatusCode::BadRequest);
+                    return Response::StatusCode::BadRequest;
                 }
                 this->_step = ParseStep::Headers;
                 i = j + 2;
@@ -84,7 +84,7 @@ namespace tbaricault::http
                     if (args.size() != 2)
                     {
                         this->clear();
-                        return (Response::StatusCode::BadRequest);
+                        return Response::StatusCode::BadRequest;
                     }
                     this->_request.setHeader(args.at(0), args.at(1));
                     if (args.at(0) == "Transfer-Encoding" && args.at(1) == "chunked")
@@ -99,13 +99,13 @@ namespace tbaricault::http
                             if (this->_maxBodySize != std::string::npos && this->_contentLength > this->_maxBodySize)
                             {
                                 this->clear();
-                                return (Response::StatusCode::ContentTooLarge);
+                                return Response::StatusCode::ContentTooLarge;
                             }
                         }
                         catch (const std::invalid_argument&)
                         {
                             this->clear();
-                            return (Response::StatusCode::BadRequest);
+                            return Response::StatusCode::BadRequest;
                         }
                     }
                 }
@@ -124,7 +124,7 @@ namespace tbaricault::http
                         if (this->_maxChunkSize != std::string::npos && (size >= this->_maxChunkSize || this->_request.getBody().length() + size > this->_maxBodySize))
                         {
                             this->clear();
-                            return (Response::StatusCode::ContentTooLarge);
+                            return Response::StatusCode::ContentTooLarge;
                         }
                         this->_contentLength = size;
                         i = j + 2;
@@ -132,7 +132,7 @@ namespace tbaricault::http
                     catch (const std::invalid_argument&)
                     {
                         this->clear();
-                        return (Response::StatusCode::BadRequest);
+                        return Response::StatusCode::BadRequest;
                     }
                 }
                 else if (this->_request.getHeader("Transfer-Encoding") == "chunked")
@@ -165,7 +165,7 @@ namespace tbaricault::http
         }
         if (i > 0)
             this->_buffer = this->_buffer.substr(i);
-        return (Response::StatusCode::OK);
+        return Response::StatusCode::OK;
     }
 
     template<typename T>

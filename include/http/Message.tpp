@@ -20,13 +20,13 @@ namespace tbaricault::http
         std::string result;
         for (auto& [key, value] : this->_headers)
             result += key + ": " + value + "\r\n";
-        return (result + "\r\n" + this->_body);
+        return result + "\r\n" + this->_body;
     }
 
     template<typename This>
     const tbaricault::packages::Version& Message<This>::getHTTPVersion() const noexcept
     {
-        return (this->_httpVersion);
+        return this->_httpVersion;
     }
 
     template<typename This>
@@ -34,21 +34,21 @@ namespace tbaricault::http
     {
         static std::string unknown;
         if (this->_headers.contains(name))
-            return (this->_headers.at(name));
-        return (unknown);
+            return this->_headers.at(name);
+        return unknown;
     }
 
     template<typename This>
     const std::string& Message<This>::getBody() const noexcept
     {
-        return (this->_body);
+        return this->_body;
     }
 
     template<typename This>
     This& Message<This>::setHTTPVersion(const tbaricault::packages::Version& value) noexcept
     {
         this->_httpVersion = value;
-        return (static_cast<This&>(*this));
+        return static_cast<This&>(*this);
     }
 
     template<typename This>
@@ -58,14 +58,14 @@ namespace tbaricault::http
             std::move(name),
             std::move(value)
         );
-        return (static_cast<This&>(*this));
+        return static_cast<This&>(*this);
     }
 
     template<typename This>
     This& Message<This>::setBody(std::string value)
     {
         this->_body = std::move(value);
-        return (static_cast<This&>(*this));
+        return static_cast<This&>(*this);
     }
 
 }

@@ -22,9 +22,9 @@ namespace tbaricault::http
             Client& client = *this->_clients.back().get();
             client.setMaxBodySize(this->_maxBodySize);
             client.setMaxChunkSize(this->_maxChunkSize);
-            return (true);
+            return true;
         }
-        return (false);
+        return false;
     }
 
     template<typename T>
