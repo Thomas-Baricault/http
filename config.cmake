@@ -7,7 +7,7 @@ set(PACKAGES
     tbaricault_uniconvert
 )
 
-set(TARGETS
+set(DEPENDENCIES
     tbaricault::packages
     tbaricault::sockets
     tbaricault::uniconvert
